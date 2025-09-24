@@ -63,9 +63,6 @@ def main():
 
                 Start the answer directly. No small talk please.
                 """
-        
-        #HUGGINGFACE_REPO_ID="mistralai/Mistral-7B-Instruct-v0.3" # PAID
-        #HF_TOKEN=os.environ.get("HF_TOKEN")  
 
         #TODO: Create a Groq API key and add it to .env file
         
@@ -76,7 +73,7 @@ def main():
 
             qa_chain = RetrievalQA.from_chain_type(
                 llm=ChatGroq(
-                    model_name="meta-llama/llama-4-maverick-17b-128e-instruct",  # free, fast Groq-hosted model
+                    model_name="meta-llama/llama-4-maverick-17b-128e-instruct",
                     temperature=0.0,
                     groq_api_key=os.environ["GROQ_API_KEY"],
                 ),
@@ -91,7 +88,6 @@ def main():
             result=response["result"]
             source_documents=response["source_documents"]
             result_to_show=result+"\nSource Docs:\n"+str(source_documents)
-            #response="Hi, I am MediBot!"
             st.chat_message('assistant').markdown(result_to_show)
             st.session_state.messages.append({'role':'assistant', 'content': result_to_show})
 
