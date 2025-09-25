@@ -1,5 +1,4 @@
 # ✅ Pin Python version (3.11 works with PyTorch + FAISS, unlike 3.13)
-python_version == "3.11"
 
 # Core app
 streamlit
